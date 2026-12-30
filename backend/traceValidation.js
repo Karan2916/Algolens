@@ -1,7 +1,6 @@
 const { isDeepStrictEqual } = require("node:util");
 
-function comparableValue(value) {
-  if (typeof value !== "string") return value;
+function expectedValue(value) {
   try {
     return JSON.parse(value);
   } catch {
@@ -9,13 +8,17 @@ function comparableValue(value) {
   }
 }
 
+function actualValue(value) {
+  return typeof value === "string" ? value.trim() : value;
+}
+
 function matchesExpectedOutput(expectedOutput, actualOutput) {
   if (typeof expectedOutput !== "string" || actualOutput === undefined) {
     return null;
   }
   return isDeepStrictEqual(
-    comparableValue(expectedOutput),
-    comparableValue(actualOutput)
+    expectedValue(expectedOutput),
+    actualValue(actualOutput)
   );
 }
 

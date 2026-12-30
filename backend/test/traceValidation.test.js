@@ -14,3 +14,9 @@ test("non-JSON output can be compared textually and missing results remain unkno
   assert.equal(matchesExpectedOutput("1->2->3", "1->3"), false);
   assert.equal(matchesExpectedOutput("anything", undefined), null);
 });
+
+test("JSON output text does not coerce a string return value into another type", () => {
+  assert.equal(matchesExpectedOutput("[0,1]", [0, 1]), true);
+  assert.equal(matchesExpectedOutput("[0,1]", "[0,1]"), false);
+  assert.equal(matchesExpectedOutput('"[0,1]"', "[0,1]"), true);
+});
